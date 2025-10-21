@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certifications | Jazfer John Emnace</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Nunito', sans-serif;
+        }
+
+        body {
+            background: #ecf0f1;
+            color: #474747;
+            min-height: 100vh;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: #474747;
+            padding: 2rem 9%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 1000;
+            box-shadow: 0 0.5rem 1rem rgba(0,0,0,.1);
+        }
+
+        header .logo {
+            font-size: 2rem;
+            color: #f22607;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        header .logo i {
+            color: #f22607;
+        }
+
+        .certifications-section {
+            padding: 10rem 9% 5rem;
+            min-height: 100vh;
+        }
+
+        .heading {
+            text-align: center;
+            font-size: 3rem;
+            padding: 1rem;
+            color: #474747;
+            margin-bottom: 3rem;
+        }
+
+        .heading i {
+            color: #f22607;
+        }
+
+        .heading span {
+            color: #f22607;
+        }
+
+        .cert-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .cert-box {
+            background: #fff;
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 0.5rem 1rem rgba(0,0,0,.1);
+            transition: transform 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .cert-box:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 1rem 2rem rgba(242,38,7,0.3);
+            border-color: #f22607;
+        }
+
+        .cert-box .cert-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #f22607;
+        }
+
+        .cert-box .cert-icon {
+            width: 60px;
+            height: 60px;
+            background: #f22607;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            font-size: 2rem;
+            color: #fff;
+        }
+
+        .cert-box h3 {
+            color: #f22607;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .cert-box .provider {
+            color: #474747;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .cert-box .date {
+            color: #777;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .cert-box .description {
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .cert-box .view-cert {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background: #f22607;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 0.5rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .cert-box .view-cert:hover {
+            background: #d11f06;
+            transform: scale(1.05);
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 3rem;
+        }
+
+        .pagination button {
+            padding: 1rem 1.5rem;
+            background: #f22607;
+            color: #fff;
+            border: none;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .pagination button:hover:not(:disabled) {
+            background: #d11f06;
+            transform: scale(1.05);
+        }
+
+        .pagination button:disabled {
+            background: #bbb;
+            color: #777;
+            cursor: not-allowed;
+            opacity: 0.5;
+        }
+
+        .pagination .page-info {
+            color: #f22607;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .back-home {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            background: #f22607;
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            text-decoration: none;
+            box-shadow: 0 0.5rem 1rem rgba(242,38,7,0.5);
+            transition: all 0.3s ease;
+        }
+
+        .back-home:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 1rem 2rem rgba(242,38,7,0.7);
+        }
+
+        @media (max-width: 768px) {
+            .certifications-section {
+                padding: 8rem 5% 3rem;
+            }
+
+            .heading {
+                font-size: 2rem;
+            }
+
+            .cert-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="/" class="logo"><i class="fab fa-node-js"></i> Jazfer</a>
+</header>
+
+<section class="certifications-section">
+    <h2 class="heading"><i class="fas fa-certificate"></i> My <span>Certifications</span></h2>
+    
+    <div class="cert-container" id="certContainer">
+        <!-- Certifications will be loaded here -->
+    </div>
+
+    <div class="pagination">
+        <button id="prevBtn" onclick="prevPage()">
+            <i class="fas fa-chevron-left"></i> Previous
+        </button>
+        <span class="page-info">
+            Page <span id="currentPage">1</span> of <span id="totalPages">1</span>
+        </span>
+        <button id="nextBtn" onclick="nextPage()">
+            Next <i class="fas fa-chevron-right"></i>
+        </button>
+    </div>
+</section>
+
+<a href="index.html" class="back-home" aria-label="Back to Home">
+    <i class="fas fa-home"></i>
+</a>
+
+<script>
+    // Sample certifications data - Replace with your actual certifications
+    const certifications = [
+        {
+            title: "Comptia Security+",
+            provider: "Acumen IT Training, Inc.",
+            date: "September 2025",
+            description: "Validates core knowledge required to perform IT security functions and pursue an IT security career.",
+            icon: "fas fa-shield-alt",
+            link: "assets/images/certificate/Comptia.png"
+        },
+        {
+            title: "PECB Lead SCADA Security Manager",
+            provider: "Acumen IT Training, Inc.",
+            date: "September 2025",
+            description: "Demonstrates expertise in establishing, managing, and maintaining SCADA and industrial control system security programs.",
+            icon: "fas fa-network-wired",
+            link: "assets/images/certificate/SCADA.png"
+        },
+        {
+            title: "EC-Council Computer Hacking Forensic Investigator",
+            provider: "Acumen IT Training, Inc.",
+            date: "September 2025",
+            description: "Covers digital forensics, evidence collection, and investigation techniques to detect and prevent cybercrime.",
+            icon: "fas fa-user-secret",
+            link: "assets/images/certificate/CHFI.png"
+        },
+        {
+            title: "Certifies Kubernetes Administrator",
+            provider: "Acumen IT Training, Inc.",
+            date: "September 2025",
+            description: "Validates the skills, knowledge, and competency required to perform the responsibilities of a Kubernetes administrator.",
+            icon: "fas fa-server",
+            link: "assets/images/certificate/CKA.png"
+        },
+        {
+            title: "MERN",
+            provider: "Acumen IT Training, Inc.",
+            date: "September 2025",
+            description: "Comprehensive training on MongoDB, Express.js, React, and Node.js for full-stack web development.",
+            icon: "fab fa-react",
+            link: "assets/images/certificate/MERN.png"
+        },
+        {
+            title: "Agile",
+            provider: "Acumen IT Training, Inc.",
+            date: "September 2025",
+            description: "Covers Agile principles, Scrum framework, and iterative project delivery for software development teams.",
+            icon: "fas fa-tasks",
+            link: "assets/images/certificate/Agile.png"
+        },
+        {
+            title: "ITIL4 Foundation",
+            provider: "Acumen IT Training, Inc.",
+            date: "September 2025",
+            description: "Introduces IT service management concepts aligned with the latest ITIL framework for modern IT environments.",
+            icon: "fas fa-cogs",
+            link: "assets/images/certificate/ITIL4 Foundation.png"
+        },
+        {
+            title: "Design Thinking",
+            provider: "Acumen IT Training, Inc.",
+            date: "September 2025",
+            description: "Focuses on user-centered design, innovation, and creative problem-solving techniques for digital solutions.",
+            icon: "fas fa-lightbulb",
+            link: "assets/images/certificate/Design Thinking.png"
+        },
+        {
+            title: "DevOps",
+            provider: "Acumen IT Training, Inc.",
+            date: "September 2025",
+            description: "Explains principles of continuous integration, delivery, and deployment for efficient software development workflows.",
+            icon: "fas fa-infinity",
+            link: "assets/images/certificate/DevOps.png"
+        },
+        {
+            title: "MySQL",
+            provider: "Acumen IT Training, Inc.",
+            date: "September 2025",
+            description: "Teaches database management, optimization, and security practices for MySQL servers.",
+            icon: "fas fa-database",
+            link: "assets/images/certificate/MySQL.png"
+        },
+        {
+            title: "CSS Advanced Techniques",
+            provider: "Frontend Masters",
+            date: "March 2023",
+            description: "Advanced CSS animations, transitions, and modern layout techniques",
+            icon: "fab fa-css3-alt",
+            link: "#"
+        },
+        {
+            title: "Digital Marketing Basics",
+            provider: "Google Digital Garage",
+            date: "February 2023",
+            description: "Introduction to digital marketing, SEO, and social media marketing",
+            icon: "fas fa-bullhorn",
+            link: "#"
+        },
+        {
+            title: "Cybersecurity Fundamentals",
+            provider: "Cisco",
+            date: "January 2023",
+            description: "Basic cybersecurity concepts and best practices for web security",
+            icon: "fas fa-shield-alt",
+            link: "#"
+        },
+        {
+            title: "API Development with Express",
+            provider: "Udemy",
+            date: "December 2022",
+            description: "Building robust RESTful APIs using Express.js framework",
+            icon: "fas fa-server",
+            link: "#"
+        },
+        {
+            title: "MongoDB for Developers",
+            provider: "MongoDB University",
+            date: "November 2022",
+            description: "NoSQL database design and implementation with MongoDB",
+            icon: "fas fa-leaf",
+            link: "#"
+        }
+    ];
+
+    let currentPage = 1;
+    const itemsPerPage = 6;
+
+    function displayCertifications() {
+        const startIndex = (currentPage - 1) * itemsPerPage;
+        const endIndex = startIndex + itemsPerPage;
+        const currentCerts = certifications.slice(startIndex, endIndex);
+        
+        const container = document.getElementById('certContainer');
+        container.innerHTML = '';
+        
+        currentCerts.forEach(cert => {
+            const certBox = `
+                <div class="cert-box">
+                    <div class="cert-header">
+                        <div class="cert-icon">
+                            <i class="${cert.icon}"></i>
+                        </div>
+                        <div>
+                            <h3>${cert.title}</h3>
+                        </div>
+                    </div>
+                    <p class="provider"><i class="fas fa-building"></i> ${cert.provider}</p>
+                    <p class="date"><i class="fas fa-calendar-alt"></i> ${cert.date}</p>
+                    <p class="description">${cert.description}</p>
+                    <a href="${cert.link}" class="view-cert" target="_blank">
+                        View Certificate <i class="fas fa-external-link-alt"></i>
+                    </a>
+                </div>
+            `;
+            container.innerHTML += certBox;
+        });
+        
+        updatePagination();
+    }
+
+    function updatePagination() {
+        const totalPages = Math.ceil(certifications.length / itemsPerPage);
+        document.getElementById('currentPage').textContent = currentPage;
+        document.getElementById('totalPages').textContent = totalPages;
+        
+        document.getElementById('prevBtn').disabled = currentPage === 1;
+        document.getElementById('nextBtn').disabled = currentPage === totalPages;
+    }
+
+    function nextPage() {
+        const totalPages = Math.ceil(certifications.length / itemsPerPage);
+        if (currentPage < totalPages) {
+            currentPage++;
+            displayCertifications();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    }
+
+    function prevPage() {
+        if (currentPage > 1) {
+            currentPage--;
+            displayCertifications();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    }
+
+    // Initialize
+    displayCertifications();
+</script>
+
+</body>
+</html>
